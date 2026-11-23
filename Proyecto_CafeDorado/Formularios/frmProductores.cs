@@ -130,7 +130,7 @@ namespace Proyecto_CafeDorado.Formularios
             {
                 DataGridViewRow fila = dgvProductores.SelectedRows[0];
 
-                int id = Convert.ToInt32(fila.Cells["ProductorID"].Value)
+                int id = Convert.ToInt32(fila.Cells["ProductorID"].Value);
                 string cedula = fila.Cells["Cedula"].Value.ToString();
                 string nombrecompleto = fila.Cells["Nombre_Completo"].Value.ToString();
                 string nombrefinca = fila.Cells["Nombre_finca"].Value.ToString();

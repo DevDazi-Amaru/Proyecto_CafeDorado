@@ -62,5 +62,10 @@ namespace Proyecto_CafeDorado.Formularios
         {
             AbrirFormularioEnPanel(new frmProductores());
         }
+
+        private void btnRecep_Click(object sender, EventArgs e)
+        {
+            AbrirFormularioEnPanel(new frmRecepciones());
+        }
     }
 }

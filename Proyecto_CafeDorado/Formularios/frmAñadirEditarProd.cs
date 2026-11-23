@@ -24,13 +24,13 @@ namespace Proyecto_CafeDorado.Formularios
         {
             InitializeComponent();
             this.productorid = id;
-            txtCedula = cedula;
-            txtNombre = nombrecompleto;
-            txtFinca = nombrefinca;
-            txtUbicacion = ubicacion;
-            txtAltitud = altitud;
-            txtCorreo = correo;
-            txtTelefono = telefono;
+            txtCedula.Text = cedula;
+            txtNombre.Text = nombrecompleto;
+            txtFinca.Text = nombrefinca;
+            txtUbicacion.Text = ubicacion;
+            txtAltitud.Text = altitud;
+            txtCorreo.Text = correo;
+            txtTelefono.Text = telefono;
             txtCategoria.SelectedItem = categoria;
             
         }
@@ -39,24 +39,26 @@ namespace Proyecto_CafeDorado.Formularios
         {
             if (productorid == 0)
             {
-                string cedula = txtCedula;
-                string nombre = txtNombre;
-                string telefono = txtTelefono;
-                string correo = txtCorreo;
-                string finca = txtFinca;
-                string ubicacion = txtUbicacion;
-                string altitud = txtAltitud;
-                string categoria = txtCategoria.SelectedItem();
+                string cedula = txtCedula.Text;
+                string nombre = txtNombre.Text;
+                string telefono = txtTelefono.Text;
+                string correo = txtCorreo.Text;
+                string finca = txtFinca.Text;
+                string ubicacion = txtUbicacion.Text;
+                string altitud = txtAltitud.Text;
+                string categoria = txtCategoria.SelectedItem.ToString();
 
-                string query = "INSERT INTO PRODUCTORES VALUES(@cedula, @nombre, @finca, @ubicacion, @altitud, @correo, @telefono, @categoria);"
+                string query = "INSERT INTO PRODUCTORES VALUES(@cedula, @nombre, @finca, @ubicacion, @altitud, @correo, @telefono, @categoria, 'Activo');";
                 var parametros = new Dictionary<string, object>
                 {
                     { "@cedula", txtCedula.Text.Trim() },
                     { "@nombre", txtNombre.Text.Trim() },
                     { "@finca", txtFinca.Text.Trim() },
                     { "@ubicacion", txtUbicacion.Text.Trim() },
-                    { "@altitud", Convert.ToInt32(txtAltitud.Text.Trim()) },
-                    { "@categoria", cboCategoria.SelectedItem.ToString() }
+                    { "@altitud", txtAltitud.Text.Trim() },
+                    { "@correo", txtCorreo.Text.Trim() },
+                    { "@telefono", txtTelefono.Text.Trim() },
+                    { "@categoria", txtCategoria.SelectedItem.ToString() }
                 };
                 DBHelper dbHelper = new DBHelper();
                 bool exito = dbHelper.EjecutarComandoSeguro(query, parametros);
@@ -90,7 +92,7 @@ namespace Proyecto_CafeDorado.Formularios
                     { "@correo", txtCorreo.Text.Trim() },
                     { "@telefono", txtTelefono.Text.Trim() },
                     { "@categoria", txtCategoria.SelectedItem.ToString() },
-                    { "@id", this.idProductor }
+                    { "@id", this.productorid }
                 };
 
                 DBHelper dbHelper = new DBHelper();

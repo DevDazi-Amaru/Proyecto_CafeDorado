@@ -242,6 +242,7 @@
             this.btnRecep.Size = new System.Drawing.Size(150, 45);
             this.btnRecep.TabIndex = 3;
             this.btnRecep.Text = "Recepciones";
+            this.btnRecep.Click += new System.EventHandler(this.btnRecep_Click);
             // 
             // btnProductores
             // 
