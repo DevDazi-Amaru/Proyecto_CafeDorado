@@ -86,6 +86,7 @@
             this.btnAñadirEditar.Size = new System.Drawing.Size(120, 40);
             this.btnAñadirEditar.TabIndex = 0;
             this.btnAñadirEditar.Text = "Añadir";
+            this.btnAñadirEditar.Click += new System.EventHandler(this.btnAñadirEditar_Click);
             // 
             // guna2GradientPanel1
             // 

@@ -52,6 +52,7 @@ namespace Proyecto_CafeDorado.Formularios
             txtAltitud.Items.Insert(0, "Todas las altitudes");
             txtCategoria.Items.Insert(0, "Todas las categorías");
             txtEstado.Items.Insert(0, "Activo/Inactivo");
+            dgvProductores.ClearSelection();
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)
@@ -109,6 +110,47 @@ namespace Proyecto_CafeDorado.Formularios
         private void txtCategoria_SelectedIndexChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void dgvProductores_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dgvProductores.SelectedRows.Count > 0)
+            {
+                btnAñadir.Text = "Editar Productor";
+            }
+            else
+            {
+                btnAñadir.Text = "Añadir Productor";
+            }
+        }
+
+        private void btnAñadir_Click(object sender, EventArgs e)
+        {
+            if (dgvProductores.SelectedRows.Count > 0)
+            {
+                DataGridViewRow fila = dgvProductores.SelectedRows[0];
+
+                int id = Convert.ToInt32(fila.Cells["ProductorID"].Value)
+                string cedula = fila.Cells["Cedula"].Value.ToString();
+                string nombrecompleto = fila.Cells["Nombre_Completo"].Value.ToString();
+                string nombrefinca = fila.Cells["Nombre_finca"].Value.ToString();
+                string ubicacion = fila.Cells["Ubicacion"].Value.ToString();
+                string altitud = fila.Cells["Altitud"].Value.ToString();
+                string correo = fila.Cells["Correo"].Value.ToString();
+                string telefono = fila.Cells["Telefono"].Value.ToString();
+                string categoria = fila.Cells["Categoria"].Value.ToString();
+
+                frmAñadirEditarProd abrir = new frmAñadirEditarProd(id, cedula, nombrecompleto, nombrefinca, ubicacion, altitud, correo, telefono, categoria);
+                abrir.ShowDialog();
+            }
+            else
+            {
+                frmAñadirEditarProd abrir = new frmAñadirEditarProd();
+                abrir.ShowDialog();
+            }
+
+            Actualizartabla();
+            dgvProductores.ClearSelection();
         }
     }
 }
