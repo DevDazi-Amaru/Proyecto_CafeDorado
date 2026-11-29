@@ -152,5 +152,16 @@ namespace Proyecto_CafeDorado.Formularios
             Actualizartabla();
             dgvProductores.ClearSelection();
         }
+
+        private void dgvProductores_MouseDown(object sender, MouseEventArgs e)
+        {
+            var hit = dgvProductores.HitTest(e.X, e.Y);
+
+            
+            if (hit.Type == DataGridViewHitTestType.None)
+            {
+                dgvProductores.ClearSelection();
+            }
+        }
     }
 }
