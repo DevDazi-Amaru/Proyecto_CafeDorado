@@ -157,15 +157,22 @@ namespace Proyecto_CafeDorado.Formularios
                 string categoria = fila.Cells["Categoria"].Value.ToString();
 
                 frmAñadirEditarProd abrir = new frmAñadirEditarProd(id, cedula, nombrecompleto, nombrefinca, ubicacion, altitud, correo, telefono, categoria);
-                abrir.ShowDialog();
+                if (abrir.ShowDialog() == DialogResult.OK)
+                {
+                    btnFiltrar.PerformClick();
+                    dgvProductores.ClearSelection();
+                }
             }
             else
             {
                 frmAñadirEditarProd abrir = new frmAñadirEditarProd();
-                abrir.ShowDialog();
+                if (abrir.ShowDialog() == DialogResult.OK)
+                {
+                    Actualizartabla();
+                    dgvProductores.ClearSelection();
+                }
             }
 
-            Actualizartabla();
             dgvProductores.ClearSelection();
         }
 

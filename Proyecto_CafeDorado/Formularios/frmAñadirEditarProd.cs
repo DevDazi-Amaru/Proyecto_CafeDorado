@@ -202,6 +202,7 @@ namespace Proyecto_CafeDorado.Formularios
                 if (exito)
                 {
                     MessageBox.Show("Productor guardado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    this.DialogResult = DialogResult.OK;
                     this.Close();
                 }
             }
@@ -237,6 +238,7 @@ namespace Proyecto_CafeDorado.Formularios
                 if (exito)
                 {
                     MessageBox.Show("Productor actualizado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    this.DialogResult = DialogResult.OK; 
                     this.Close();
                 }
             }
