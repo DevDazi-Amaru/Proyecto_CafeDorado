@@ -201,5 +201,15 @@ namespace Proyecto_CafeDorado.Formularios
         {
             dgvProductores.ClearSelection();
         }
+
+        private void btnLimpiarFiltro_Click(object sender, EventArgs e)
+        {
+            txtFiltroTexto.Clear();
+            txtFiltroNumero.Clear();
+            txtAltitud.SelectedIndex = 0;
+            txtCategoria.SelectedIndex = 0;
+            txtEstado.SelectedIndex = 0;
+            Actualizartabla();
+        }
     }
 }
