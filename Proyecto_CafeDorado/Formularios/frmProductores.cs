@@ -29,7 +29,7 @@ namespace Proyecto_CafeDorado.Formularios
         private void Actualizartabla()
         {
             DBHelper dBHelper = new DBHelper();
-            dgvProductores.DataSource = dBHelper.MostrarDatos("SELECT * FROM PRODUCTORES");
+            dgvProductores.DataSource = dBHelper.MostrarDatos("SELECT * FROM PRODUCTORES WHERE ESTADO = 'Activo'");
             if (dgvProductores.Columns.Contains("ProductorID"))
                 dgvProductores.Columns["ProductorID"].Visible = false;
         }
@@ -52,6 +52,9 @@ namespace Proyecto_CafeDorado.Formularios
             txtAltitud.Items.Insert(0, "Todas las altitudes");
             txtCategoria.Items.Insert(0, "Todas las categorías");
             txtEstado.Items.Insert(0, "Activo/Inactivo");
+            txtAltitud.SelectedIndex = 0;
+            txtCategoria.SelectedIndex = 0;
+            txtEstado.SelectedIndex = 0;
             dgvProductores.ClearSelection();
         }
 
