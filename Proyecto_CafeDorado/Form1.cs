@@ -11,6 +11,7 @@ using System.Data.SqlClient;
 using System.Security.Cryptography.X509Certificates;
 using Proyecto_CafeDorado.Base_de_datos;
 using System.Reflection;
+using Proyecto_CafeDorado.Formularios;
 
 namespace Proyecto_CafeDorado
 {
@@ -230,6 +231,14 @@ namespace Proyecto_CafeDorado
             {
                 TxtContraseña.UseSystemPasswordChar = true;
             }
+        }
+
+        private void btnDev_Click(object sender, EventArgs e)
+        {
+            SesionActiva.Rol = "Administrador";
+            frmMenu dev = new frmMenu();
+            dev.Show();
+            this.Hide();
         }
     }
 }

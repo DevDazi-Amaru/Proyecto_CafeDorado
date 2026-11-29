@@ -49,6 +49,7 @@
             this.btnMinimizar = new Guna.UI2.WinForms.Guna2ImageButton();
             this.btnSalir = new Guna.UI2.WinForms.Guna2ImageButton();
             this.guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
+            this.btnDev = new System.Windows.Forms.Button();
             this.guna2Panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.guna2CirclePictureBox1)).BeginInit();
@@ -323,12 +324,23 @@
             this.guna2Panel1.Size = new System.Drawing.Size(425, 525);
             this.guna2Panel1.TabIndex = 0;
             // 
+            // btnDev
+            // 
+            this.btnDev.Location = new System.Drawing.Point(712, 93);
+            this.btnDev.Name = "btnDev";
+            this.btnDev.Size = new System.Drawing.Size(87, 31);
+            this.btnDev.TabIndex = 7;
+            this.btnDev.Text = "DEV";
+            this.btnDev.UseVisualStyleBackColor = true;
+            this.btnDev.Click += new System.EventHandler(this.btnDev_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(243)))), ((int)(((byte)(238)))));
             this.ClientSize = new System.Drawing.Size(850, 525);
+            this.Controls.Add(this.btnDev);
             this.Controls.Add(this.guna2HtmlLabel6);
             this.Controls.Add(this.guna2HtmlLabel5);
             this.Controls.Add(this.guna2HtmlLabel1);
@@ -373,6 +385,7 @@
         private Guna.UI2.WinForms.Guna2HtmlLabel ProviderUsu;
         private Guna.UI2.WinForms.Guna2HtmlLabel ProviderContra;
         private System.Windows.Forms.ErrorProvider errorProvider1;
+        private System.Windows.Forms.Button btnDev;
     }
 }
 
