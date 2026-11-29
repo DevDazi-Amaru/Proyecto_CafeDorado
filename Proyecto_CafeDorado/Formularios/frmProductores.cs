@@ -29,7 +29,7 @@ namespace Proyecto_CafeDorado.Formularios
         private void Actualizartabla()
         {
             DBHelper dBHelper = new DBHelper();
-            dgvProductores.DataSource = dBHelper.MostrarDatos("SELECT * FROM PRODUCTORES WHERE ESTADO = 'Activo'");
+            dgvProductores.DataSource = dBHelper.MostrarDatos("SELECT * FROM PRODUCTORES");
             if (dgvProductores.Columns.Contains("ProductorID"))
                 dgvProductores.Columns["ProductorID"].Visible = false;
         }
@@ -155,8 +155,9 @@ namespace Proyecto_CafeDorado.Formularios
                 string correo = fila.Cells["Correo"].Value.ToString();
                 string telefono = fila.Cells["Telefono"].Value.ToString();
                 string categoria = fila.Cells["Categoria"].Value.ToString();
+                string estado = fila.Cells["Estado"].Value.ToString();
 
-                frmAñadirEditarProd abrir = new frmAñadirEditarProd(id, cedula, nombrecompleto, nombrefinca, ubicacion, altitud, correo, telefono, categoria);
+                frmAñadirEditarProd abrir = new frmAñadirEditarProd(id, cedula, nombrecompleto, nombrefinca, ubicacion, altitud, correo, telefono, categoria, estado);
                 if (abrir.ShowDialog() == DialogResult.OK)
                 {
                     btnFiltrar.PerformClick();

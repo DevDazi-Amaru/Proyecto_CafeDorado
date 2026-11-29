@@ -16,17 +16,20 @@ namespace Proyecto_CafeDorado.Formularios
     public partial class frmAñadirEditarProd : Form
     {
         private int productorid = 0;
+        private string estadoActual = "Activo";
 
         public frmAñadirEditarProd()
         {
             InitializeComponent();
             btnAñadirEditar.Text = "Añadir";
+            guna2Button1.Visible = false;
         }
 
-        public frmAñadirEditarProd(int id, string cedula, string nombrecompleto, string nombrefinca, string ubicacion, string altitud, string correo, string telefono, string categoria)
+        public frmAñadirEditarProd(int id, string cedula, string nombrecompleto, string nombrefinca, string ubicacion, string altitud, string correo, string telefono, string categoria, string estado)
         {
             InitializeComponent();
             this.productorid = id;
+            this.estadoActual = estado;
             txtCedula.Text = cedula;
             txtNombre.Text = nombrecompleto;
             txtFinca.Text = nombrefinca;
@@ -36,7 +39,18 @@ namespace Proyecto_CafeDorado.Formularios
             txtTelefono.Text = telefono;
             txtCategoria.SelectedItem = categoria;
             btnAñadirEditar.Text = "Editar";
-            
+            guna2Button1.Visible = true;
+
+            if (estadoActual == "Activo")
+            {
+                guna2Button1.Text = "Desactivar";
+                guna2Button1.FillColor = Color.FromArgb(158, 42, 43); 
+            }
+            else
+            {
+                guna2Button1.Text = "Reactivar";
+                guna2Button1.FillColor = Color.FromArgb(46, 125, 50); 
+            }
         }
 
         private bool ValidarCampos()
@@ -247,6 +261,39 @@ namespace Proyecto_CafeDorado.Formularios
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void guna2Button1_Click(object sender, EventArgs e)
+        {
+            string nuevoEstado = (estadoActual == "Activo") ? "Inactivo" : "Activo";
+            string accion = (nuevoEstado == "Inactivo") ? "desactivar" : "reactivar";
+
+            DialogResult confirmacion = MessageBox.Show(
+                $"¿Seguro que deseas {accion} a este productor?",
+                "Confirmar cambio de estado",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (confirmacion != DialogResult.Yes) return;
+
+            string query = "UPDATE Productores SET Estado = @estado WHERE ProductorID = @id";
+
+            var parametros = new Dictionary<string, object>
+    {
+        { "@estado", nuevoEstado },
+        { "@id", this.productorid }
+    };
+
+            DBHelper dbHelper = new DBHelper();
+            bool exito = dbHelper.EjecutarComandoSeguro(query, parametros);
+
+            if (exito)
+            {
+                MessageBox.Show($"Productor marcado como {nuevoEstado} correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.DialogResult = DialogResult.OK; // Dispara el refresco respetando tu filtro actual
+                this.Close();
+            }
         }
     }
 }
