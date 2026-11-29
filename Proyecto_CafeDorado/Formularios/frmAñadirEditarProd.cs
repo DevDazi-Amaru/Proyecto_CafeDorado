@@ -105,5 +105,10 @@ namespace Proyecto_CafeDorado.Formularios
                 }
             }
         }
+
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

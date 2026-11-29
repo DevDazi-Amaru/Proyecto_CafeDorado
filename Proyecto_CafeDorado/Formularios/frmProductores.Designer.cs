@@ -130,6 +130,7 @@
             this.dgvProductores.ThemeStyle.RowsStyle.Height = 34;
             this.dgvProductores.ThemeStyle.RowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(175)))), ((int)(((byte)(55)))));
             this.dgvProductores.ThemeStyle.RowsStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(62)))), ((int)(((byte)(39)))), ((int)(((byte)(35)))));
+            this.dgvProductores.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.dgvProductores_DataBindingComplete);
             this.dgvProductores.SelectionChanged += new System.EventHandler(this.dgvProductores_SelectionChanged);
             this.dgvProductores.MouseDown += new System.Windows.Forms.MouseEventHandler(this.dgvProductores_MouseDown);
             // 
@@ -421,6 +422,7 @@
             this.guna2Panel1.Name = "guna2Panel1";
             this.guna2Panel1.Size = new System.Drawing.Size(1112, 850);
             this.guna2Panel1.TabIndex = 1;
+            this.guna2Panel1.Click += new System.EventHandler(this.guna2Panel1_Click);
             // 
             // guna2HtmlLabel5
             // 
@@ -467,6 +469,7 @@
             this.Name = "frmProductores";
             this.Text = "frmProductores";
             this.Load += new System.EventHandler(this.frmProductores_Load);
+            this.Click += new System.EventHandler(this.frmProductores_Click);
             ((System.ComponentModel.ISupportInitialize)(this.dgvProductores)).EndInit();
             this.guna2Panel2.ResumeLayout(false);
             this.guna2Panel1.ResumeLayout(false);

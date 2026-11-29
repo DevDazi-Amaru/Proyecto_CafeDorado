@@ -163,5 +163,20 @@ namespace Proyecto_CafeDorado.Formularios
                 dgvProductores.ClearSelection();
             }
         }
+
+        private void guna2Panel1_Click(object sender, EventArgs e)
+        {
+            dgvProductores.ClearSelection();
+        }
+
+        private void frmProductores_Click(object sender, EventArgs e)
+        {
+            dgvProductores.ClearSelection();
+        }
+
+        private void dgvProductores_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            dgvProductores.ClearSelection();
+        }
     }
 }
