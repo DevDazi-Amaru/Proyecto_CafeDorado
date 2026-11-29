@@ -34,10 +34,10 @@ namespace Proyecto_CafeDorado.Formularios
                 dgvProductores.Columns["ProductorID"].Visible = false;
         }
         
-        private void filtrartabla(string filtrocomando)
+        private void filtrartabla(SqlCommand filtrocomando)
         {
             DBHelper dBHelper = new DBHelper();
-            dgvProductores.DataSource = dBHelper.MostrarDatosComando(new SqlCommand(filtrocomando));
+            dgvProductores.DataSource = dBHelper.MostrarDatosComando(filtrocomando);
             if (dgvProductores.Columns.Contains("ProductorID"))
                 dgvProductores.Columns["ProductorID"].Visible = false;
         }
@@ -72,7 +72,7 @@ namespace Proyecto_CafeDorado.Formularios
 
             if (!string.IsNullOrEmpty(txtFiltroNumero.Text))
             {
-                filtroquery += " AND Cedula LIKE '%' + @filtronumero + '%'";
+                filtroquery += " AND TELEFONO LIKE '%' + @filtronumero + '%'";
                 comando.Parameters.AddWithValue("@filtronumero", txtFiltroNumero.Text);
             }
 
@@ -114,7 +114,7 @@ namespace Proyecto_CafeDorado.Formularios
 
             comando.CommandText = filtroquery;
 
-            filtrartabla(filtroquery);
+            filtrartabla(comando);
 
         }
 
