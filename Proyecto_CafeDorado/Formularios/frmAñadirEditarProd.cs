@@ -8,6 +8,8 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace Proyecto_CafeDorado.Formularios
 {
@@ -18,6 +20,7 @@ namespace Proyecto_CafeDorado.Formularios
         public frmAñadirEditarProd()
         {
             InitializeComponent();
+            btnAñadirEditar.Text = "Añadir";
         }
 
         public frmAñadirEditarProd(int id, string cedula, string nombrecompleto, string nombrefinca, string ubicacion, string altitud, string correo, string telefono, string categoria)
@@ -32,11 +35,144 @@ namespace Proyecto_CafeDorado.Formularios
             txtCorreo.Text = correo;
             txtTelefono.Text = telefono;
             txtCategoria.SelectedItem = categoria;
+            btnAñadirEditar.Text = "Editar";
             
+        }
+
+        private bool ValidarCampos()
+        {
+            // CÉDULA: xxx-ddmmaa-xxxxA (mayor de 18 años y fecha válida)
+            string cedula = txtCedula.Text.Trim().ToUpper();
+            if (string.IsNullOrWhiteSpace(cedula))
+            {
+                MessageBox.Show("La cédula no puede estar vacía.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtCedula.Focus();
+                return false;
+            }
+
+            // [A-Z] cubre las 26 letras del alfabeto inglés (excluye la Ñ automáticamente)
+            if (!Regex.IsMatch(cedula, @"^\d{3}-\d{6}-\d{4}[A-Z]$"))
+            {
+                MessageBox.Show("Formato de cédula inválido. Ejemplo: 001-150595-0001A", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtCedula.Focus();
+                return false;
+            }
+
+            // Validar fecha de nacimiento (posiciones 4 a 9: ddmmaa) y mayoría de edad
+            string fechaStr = cedula.Substring(4, 6);
+            int dia = int.Parse(fechaStr.Substring(0, 2));
+            int mes = int.Parse(fechaStr.Substring(2, 2));
+            int anioCorto = int.Parse(fechaStr.Substring(4, 2));
+
+            int anioActualCorto = DateTime.Today.Year % 100;
+            int anioCompleto = (anioCorto <= anioActualCorto) ? (2000 + anioCorto) : (1900 + anioCorto);
+
+            if (!DateTime.TryParseExact($"{dia:D2}/{mes:D2}/{anioCompleto}", "dd/MM/yyyy",
+                CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime fechaNacimiento))
+            {
+                MessageBox.Show("La fecha de nacimiento en la cédula no es una fecha real.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtCedula.Focus();
+                return false;
+            }
+
+            if (fechaNacimiento.AddYears(18) > DateTime.Today)
+            {
+                MessageBox.Show("El productor debe ser mayor de 18 años según su cédula.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtCedula.Focus();
+                return false;
+            }
+
+            // NOMBRE COMPLETO
+            if (string.IsNullOrWhiteSpace(txtNombre.Text))
+            {
+                MessageBox.Show("El nombre completo no puede estar vacío.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtNombre.Focus();
+                return false;
+            }
+
+            // TELÉFONO: +505 xxxx xxxx
+            string telefono = txtTelefono.Text.Trim();
+            if (!Regex.IsMatch(telefono, @"^\+505 \d{4} \d{4}$"))
+            {
+                MessageBox.Show("El teléfono debe tener el formato: +505 xxxx xxxx", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtTelefono.Focus();
+                return false;
+            }
+
+            // CORREO: no vacío y que termine en @gmail.com
+            string correo = txtCorreo.Text.Trim();
+            if (!Regex.IsMatch(correo, @"^[^@\s]+@gmail\.com$", RegexOptions.IgnoreCase))
+            {
+                MessageBox.Show("Ingrese un correo válido que termine en @gmail.com.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtCorreo.Focus();
+                return false;
+            }
+
+            // NOMBRE DE LA FINCA
+            if (string.IsNullOrWhiteSpace(txtFinca.Text))
+            {
+                MessageBox.Show("El nombre de la finca no puede estar vacío.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtFinca.Focus();
+                return false;
+            }
+
+            // UBICACIÓN: texto + ", Departamento" válido de Nicaragua
+            string ubicacion = txtUbicacion.Text.Trim();
+            string[] departamentosNicaragua = {
+            "Boaco", "Carazo", "Chinandega", "Chontales", "Estelí",
+            "Granada", "Jinotega", "León", "Madriz", "Managua",
+            "Masaya", "Matagalpa", "Nueva Segovia", "Río San Juan", "Rivas",
+            "RACCN", "RACCS"
+            };
+
+            int ultimaComa = ubicacion.LastIndexOf(',');
+            if (string.IsNullOrWhiteSpace(ubicacion) || ultimaComa <= 0 || !ubicacion.Substring(ultimaComa).StartsWith(", "))
+            {
+                MessageBox.Show("La ubicación debe terminar con ', Departamento' (ejemplo: El Tuma, Matagalpa).", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtUbicacion.Focus();
+                return false;
+            }
+
+            string lugar = ubicacion.Substring(0, ultimaComa).Trim();
+            string depto = ubicacion.Substring(ultimaComa + 1).Trim();
+
+            // Ignora mayúsculas/minúsculas y tildes (acepta "Leon" o "León")
+            var cultura = CultureInfo.GetCultureInfo("es-NI");
+            bool deptoValido = departamentosNicaragua.Any(d =>
+                string.Compare(d, depto, cultura, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) == 0);
+
+            if (string.IsNullOrWhiteSpace(lugar) || !deptoValido)
+            {
+                MessageBox.Show("El departamento al final de la ubicación no es un departamento válido de Nicaragua.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtUbicacion.Focus();
+                return false;
+            }
+
+            // ALTITUD: "xxxx mts", mayor a 0 y máximo 2107 mts (Cerro Mogotón)
+            string altitud = txtAltitud.Text.Trim();
+            Match matchAltitud = Regex.Match(altitud, @"^(\d+)\s+mts$", RegexOptions.IgnoreCase);
+
+            if (!matchAltitud.Success || !int.TryParse(matchAltitud.Groups[1].Value, out int metros) || metros <= 0 || metros > 2107)
+            {
+                MessageBox.Show("La altitud debe ir en formato '1200 mts' y estar entre 1 y 2107 mts.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtAltitud.Focus();
+                return false;
+            }
+
+            // CATEGORÍA 
+            if (txtCategoria.SelectedIndex == -1)
+            {
+                MessageBox.Show("Debe seleccionar una categoría.", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtCategoria.Focus();
+                return false;
+            }
+
+            return true;
         }
 
         private void btnAñadirEditar_Click(object sender, EventArgs e)
         {
+            if (!ValidarCampos()) return; 
             if (productorid == 0)
             {
                 string cedula = txtCedula.Text;
