@@ -75,13 +75,26 @@ namespace Proyecto_CafeDorado.Formularios
 
             if (txtAltitud.SelectedIndex > 0)
             {
+                string colAltitud = "TRY_CAST(LTRIM(RTRIM(REPLACE(LOWER(Altitud), 'mts', ''))) AS INT)";
+
                 switch (txtAltitud.SelectedIndex)
                 {
-                    case 1: filtroquery += " AND Altitud < 800"; break;
-                    case 2: filtroquery += " AND Altitud BETWEEN 800 AND 1200"; break;
-                    case 3: filtroquery += " AND Altitud BETWEEN 1201 AND 1500"; break;
-                    case 4: filtroquery += " AND Altitud > 1500"; break;
-                }
+
+                    case 1:
+
+                        filtroquery += $" AND {colAltitud} < 800";
+                        break;
+                    case 2:
+                        filtroquery += $" AND {colAltitud} BETWEEN 800 AND 1200";
+                        break;
+                    case 3:
+                        filtroquery += $" AND {colAltitud} BETWEEN 1201 AND 1500";
+                        break;
+                    case 4:
+                        filtroquery += $" AND {colAltitud} > 1500";
+                        break;
+                    }
+                
             }
 
             if (txtCategoria.SelectedIndex > 0)
