@@ -268,7 +268,7 @@ namespace Proyecto_CafeDorado.Formularios
                 if (!esEdicion)
                 {
                     query = @"INSERT INTO LOTESCAFE 
-                      (Fecha_Recepcion, ProductorID, TipoCafeID, EmpleadoID, CantidadSacos, KilosBrutos, TaraSacos, KilosNetos, PorcentajeHumedad, PorcentajeDefectos, Calidad, Estado)
+                      (Fecha_Recepcion, ProductorID, TipoCafeID, EmpleadoID, CantidadSacos, KilosBruto, TaraSacos, KilosNetos, PorcentHumedad, PorcentDefectos, Calidad, Estado)
                       VALUES 
                       (@fecha, @prodID, @cafeID, @empID, @sacos, @brutos, @tara, @netos, @humedad, @defectos, @calidad, 'Por liquidar')";
                 }
@@ -280,11 +280,11 @@ namespace Proyecto_CafeDorado.Formularios
                       TipoCafeID = @cafeID,
                       EmpleadoID = @empID,
                       CantidadSacos = @sacos,
-                      KilosBrutos = @brutos,
+                      KilosBruto = @brutos,
                       TaraSacos = @tara,
                       KilosNetos = @netos,
-                      PorcentajeHumedad = @humedad,
-                      PorcentajeDefectos = @defectos,
+                      PorcentHumedad = @humedad,
+                      PorcentDefectos = @defectos,
                       Calidad = @calidad
                       WHERE LoteID = @id";
 

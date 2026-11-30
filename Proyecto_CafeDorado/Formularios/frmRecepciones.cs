@@ -23,7 +23,7 @@ namespace Proyecto_CafeDorado.Formularios
         private void Actualizartabla()
         {
             DBHelper dBHelper = new DBHelper();
-            dgvLotes.DataSource = dBHelper.MostrarDatos("SELECT \r\n        L.LoteID,\r\n        L.Codigo,\r\n        L.Fecha_Recepcion,\r\n        P.Codigo AS Productor,\r\n        C.Tipo_Cafe AS TipoCafe,\r\n        E.Codigo AS Empleado,\r\n        L.CantidadSacos,\r\n        L.KilosBrutos,\r\n        L.TaraSacos,\r\n        L.KilosNetos,\r\n        L.PorcentajeHumedad,\r\n        L.PorcentajeDefectos,\r\n        L.Calidad,\r\n        L.Estado\r\n    FROM LOTESCAFE L\r\n    INNER JOIN PRODUCTORES P ON L.ProductorID = P.ProductorID\r\n    INNER JOIN CAFE C ON L.TipoCafeID = C.TipoCafeID\r\n    INNER JOIN Empleados E ON L.EmpleadoID = E.EmpleadoID\r\n    ORDER BY L.LoteID DESC");
+            dgvLotes.DataSource = dBHelper.MostrarDatos("SELECT \r\n        L.LoteID,\r\n        L.Codigo,\r\n        L.Fecha_Recepcion,\r\n        P.Codigo AS Productor,\r\n        C.Tipo_Cafe AS TipoCafe,\r\n        E.Codigo AS Empleado,\r\n        L.CantidadSacos,\r\n        L.KilosBruto,\r\n        L.TaraSacos,\r\n        L.KilosNetos,\r\n        L.PorcentHumedad,\r\n        L.PorcentDefectos,\r\n        L.Calidad,\r\n        L.Estado\r\n    FROM LOTESCAFE L\r\n    INNER JOIN PRODUCTORES P ON L.ProductorID = P.ProductorID\r\n    INNER JOIN CAFE C ON L.TipoCafeID = C.TipoCafeID\r\n    INNER JOIN Empleados E ON L.EmpleadoID = E.EmpleadoID\r\n    ORDER BY L.LoteID DESC");
             if (dgvLotes.Columns.Contains("LoteID"))
                 dgvLotes.Columns["LoteID"].Visible = false;
         }
@@ -93,11 +93,11 @@ namespace Proyecto_CafeDorado.Formularios
                 C.Tipo_Cafe AS TipoCafe,
                 E.Codigo AS Empleado,
                 L.CantidadSacos,
-                L.KilosBrutos,
+                L.KilosBruto,
                 L.TaraSacos,
                 L.KilosNetos,
-                L.PorcentajeHumedad,
-                L.PorcentajeDefectos,
+                L.PorcentHumedad,
+                L.PorcentDefectos,
                 L.Calidad,
                 L.Estado
             FROM LOTESCAFE L
@@ -161,20 +161,20 @@ namespace Proyecto_CafeDorado.Formularios
             // 7. Porcentaje de Humedad
             switch (cbxHumedad.SelectedIndex)
             {
-                case 1: filtroquery += " AND L.PorcentajeHumedad < 10"; break;
-                case 2: filtroquery += " AND L.PorcentajeHumedad BETWEEN 10 AND 12"; break;
-                case 3: filtroquery += " AND L.PorcentajeHumedad > 12 AND L.PorcentajeHumedad <= 14.5"; break;
-                case 4: filtroquery += " AND L.PorcentajeHumedad > 14.5"; break;
+                case 1: filtroquery += " AND L.PorcentHumedad < 10"; break;
+                case 2: filtroquery += " AND L.PorcentHumedad BETWEEN 10 AND 12"; break;
+                case 3: filtroquery += " AND L.PorcentHumedad > 12 AND L.PorcentHumedad <= 14.5"; break;
+                case 4: filtroquery += " AND L.PorcentHumedad > 14.5"; break;
             }
 
             // 8. Porcentaje de Defectos
             switch (cbxDefectos.SelectedIndex)
             {
-                case 1: filtroquery += " AND L.PorcentajeDefectos = 0"; break;
-                case 2: filtroquery += " AND L.PorcentajeDefectos > 0 AND L.PorcentajeDefectos <= 3"; break;
-                case 3: filtroquery += " AND L.PorcentajeDefectos > 3 AND L.PorcentajeDefectos <= 7"; break;
-                case 4: filtroquery += " AND L.PorcentajeDefectos > 7 AND L.PorcentajeDefectos <= 12"; break;
-                case 5: filtroquery += " AND L.PorcentajeDefectos > 12"; break;
+                case 1: filtroquery += " AND L.PorcentDefectos = 0"; break;
+                case 2: filtroquery += " AND L.PorcentDefectos > 0 AND L.PorcentajeDefectos <= 3"; break;
+                case 3: filtroquery += " AND L.PorcentDefectos > 3 AND L.PorcentajeDefectos <= 7"; break;
+                case 4: filtroquery += " AND L.PorcentDefectos > 7 AND L.PorcentajeDefectos <= 12"; break;
+                case 5: filtroquery += " AND L.PorcentDefectos > 12"; break;
             }
 
             // 9. Calidad
@@ -270,9 +270,9 @@ namespace Proyecto_CafeDorado.Formularios
                 string tipoCafe = fila.Cells["TipoCafe"].Value.ToString();
                 string codEmpleado = fila.Cells["Empleado"].Value.ToString();
                 int sacos = Convert.ToInt32(fila.Cells["CantidadSacos"].Value);
-                decimal kilosBrutos = Convert.ToDecimal(fila.Cells["KilosBrutos"].Value);
-                decimal humedad = Convert.ToDecimal(fila.Cells["PorcentajeHumedad"].Value);
-                decimal defectos = Convert.ToDecimal(fila.Cells["PorcentajeDefectos"].Value);
+                decimal kilosBrutos = Convert.ToDecimal(fila.Cells["KilosBruto"].Value);
+                decimal humedad = Convert.ToDecimal(fila.Cells["PorcentHumedad"].Value);
+                decimal defectos = Convert.ToDecimal(fila.Cells["PorcentDefectos"].Value);
                 string estado = fila.Cells["Estado"].Value.ToString();
 
                 frmAñadirEditarLotes abrir = new frmAñadirEditarLotes(

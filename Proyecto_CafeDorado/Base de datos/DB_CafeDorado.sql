@@ -69,7 +69,7 @@ Calidad AS (
 		Else 'Procesando...'
 	END
 ),
-
+Estado NVARCHAR(20) NOT NULL DEFAULT 'Por liquidar',
 
 PRIMARY KEY (LoteID),
 

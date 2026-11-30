@@ -67,5 +67,17 @@ namespace Proyecto_CafeDorado.Formularios
         {
             AbrirFormularioEnPanel(new frmRecepciones());
         }
+
+        private void btnInicio_Click(object sender, EventArgs e)
+        {
+            btnProductores.Checked = false;
+            btnRecep.Checked = false;
+            btnPagos.Checked = false;
+            btnUtilidades.Checked = false;
+            btnAcercaDe.Checked = false;
+            btnAdmin.Checked = false;
+
+            AbrirFormularioEnPanel(new frmInicio());
+        }
     }
 }
