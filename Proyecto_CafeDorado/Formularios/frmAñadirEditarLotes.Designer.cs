@@ -211,6 +211,7 @@
             this.btnañadir.Size = new System.Drawing.Size(140, 45);
             this.btnañadir.TabIndex = 12;
             this.btnañadir.Text = "Añadir";
+            this.btnañadir.Click += new System.EventHandler(this.btnañadir_Click);
             // 
             // btnCerrar
             // 
@@ -227,6 +228,7 @@
             this.btnCerrar.Size = new System.Drawing.Size(140, 45);
             this.btnCerrar.TabIndex = 13;
             this.btnCerrar.Text = "Cerrar";
+            this.btnCerrar.Click += new System.EventHandler(this.btnCerrar_Click);
             // 
             // btnCambiarEstado
             // 
@@ -243,6 +245,7 @@
             this.btnCambiarEstado.Size = new System.Drawing.Size(280, 45);
             this.btnCambiarEstado.TabIndex = 14;
             this.btnCambiarEstado.Text = "Cambiar Estado";
+            this.btnCambiarEstado.Click += new System.EventHandler(this.btnCambiarEstado_Click);
             // 
             // dtpFechaRecepcion
             // 

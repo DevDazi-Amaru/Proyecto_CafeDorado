@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -51,15 +52,29 @@ namespace Proyecto_CafeDorado.Formularios
             btnañadir.Text = "Guardar";
             btnCambiarEstado.Visible = true;
 
-            if (estadoActual == "Por liquidar")
+            if (estadoActual == "Liquidado")
             {
-                btnCambiarEstado.Text = "Marcar Liquidado";
-                btnCambiarEstado.FillColor = Color.FromArgb(46, 125, 50);
+                dtpFechaRecepcion.Enabled = false;
+                txtCodigoProductor.Enabled = false;
+                cboTipoCafe.Enabled = false;
+                cboEmpleado.Enabled = false;
+                txtCantidadSacos.Enabled = false;
+                txtKilosBrutos.Enabled = false;
+                txtHumedad.Enabled = false;
+                txtDefectos.Enabled = false;
+
+                btnañadir.Visible = false;
+                btnCambiarEstado.Visible = false;
             }
-            else
+            else if (estadoActual == "Por liquidar")
             {
-                btnCambiarEstado.Text = "Volver a Por liquidar";
+                btnCambiarEstado.Text = "Anular Lote";
                 btnCambiarEstado.FillColor = Color.FromArgb(158, 42, 43); 
+            }
+            else 
+            {
+                btnCambiarEstado.Text = "Reactivar Lote";
+                btnCambiarEstado.FillColor = Color.FromArgb(46, 125, 50);
             }
         }
 
@@ -174,6 +189,160 @@ namespace Proyecto_CafeDorado.Formularios
                 pnlBadgeCalidad.FillColor = Color.FromArgb(46, 29, 26);
                 lblCalidad.BackColor = Color.FromArgb(46, 29, 26);
             }
+        }
+
+        private void btnañadir_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtCodigoProductor.Text) ||
+                cboTipoCafe.SelectedValue == null ||
+                cboEmpleado.SelectedValue == null)
+            {
+                MessageBox.Show("Completa el productor, el tipo de café y el empleado receptor.", "Campos incompletos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!int.TryParse(txtCantidadSacos.Text.Trim(), out int sacos) || sacos <= 0)
+            {
+                MessageBox.Show("Ingresa una cantidad de sacos válida (número entero mayor a 0).", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!decimal.TryParse(txtKilosBrutos.Text.Trim(), out decimal kilosBrutos) || kilosBrutos <= 0)
+            {
+                MessageBox.Show("Ingresa un peso en kilos brutos válido mayor a 0.", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (kilosNetosCalculados <= 0)
+            {
+                MessageBox.Show("Los kilos brutos deben ser mayores a la tara de los sacos.", "Peso inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!decimal.TryParse(txtHumedad.Text.Trim(), out decimal humedad) || humedad < 0 || humedad > 100 ||
+                !decimal.TryParse(txtDefectos.Text.Trim(), out decimal defectos) || defectos < 0 || defectos > 100 ||
+                calidadCalculada == "Pendiente")
+            {
+                MessageBox.Show("Ingresa porcentajes válidos de humedad y defectos (entre 0 y 100).", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                DBHelper db = new DBHelper();
+
+                SqlCommand cmdProd = new SqlCommand("SELECT ProductorID, Estado FROM PRODUCTORES WHERE Codigo = @codigo");
+                cmdProd.Parameters.AddWithValue("@codigo", txtCodigoProductor.Text.Trim());
+                DataTable dtProd = db.MostrarDatosComando(cmdProd);
+
+                if (dtProd.Rows.Count == 0)
+                {
+                    MessageBox.Show("El código de productor no existe en la base de datos.", "Productor no encontrado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (!esEdicion && dtProd.Rows[0]["Estado"].ToString() != "Activo")
+                {
+                    MessageBox.Show("Ese productor se encuentra inactivo y no puede registrar nuevos lotes.", "Productor inactivo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                int productorID = Convert.ToInt32(dtProd.Rows[0]["ProductorID"]);
+
+                Dictionary<string, object> parametros = new Dictionary<string, object>
+                {
+                    { "@fecha", dtpFechaRecepcion.Value.Date },
+                    { "@prodID", productorID },
+                    { "@cafeID", Convert.ToInt32(cboTipoCafe.SelectedValue) },
+                    { "@empID", Convert.ToInt32(cboEmpleado.SelectedValue) },
+                    { "@sacos", sacos },
+                    { "@brutos", kilosBrutos },
+                    { "@tara", taraCalculada },
+                    { "@netos", kilosNetosCalculados },
+                    { "@humedad", humedad },
+                    { "@defectos", defectos },
+                    { "@calidad", calidadCalculada }
+                };
+
+                string query;
+                if (!esEdicion)
+                {
+                    query = @"INSERT INTO LOTESCAFE 
+                      (Fecha_Recepcion, ProductorID, TipoCafeID, EmpleadoID, CantidadSacos, KilosBrutos, TaraSacos, KilosNetos, PorcentajeHumedad, PorcentajeDefectos, Calidad, Estado)
+                      VALUES 
+                      (@fecha, @prodID, @cafeID, @empID, @sacos, @brutos, @tara, @netos, @humedad, @defectos, @calidad, 'Por liquidar')";
+                }
+                else
+                {
+                    query = @"UPDATE LOTESCAFE SET 
+                      Fecha_Recepcion = @fecha,
+                      ProductorID = @prodID,
+                      TipoCafeID = @cafeID,
+                      EmpleadoID = @empID,
+                      CantidadSacos = @sacos,
+                      KilosBrutos = @brutos,
+                      TaraSacos = @tara,
+                      KilosNetos = @netos,
+                      PorcentajeHumedad = @humedad,
+                      PorcentajeDefectos = @defectos,
+                      Calidad = @calidad
+                      WHERE LoteID = @id";
+
+                    parametros.Add("@id", loteID);
+                }
+
+                db.EjecutarComandoSeguro(query, parametros);
+
+                MessageBox.Show(esEdicion ? "Lote actualizado correctamente." : "Lote registrado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al guardar el lote: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnCambiarEstado_Click(object sender, EventArgs e)
+        {
+            string nuevoEstado = (estadoActual == "Por liquidar") ? "Anulado" : "Por liquidar";
+
+            DialogResult confirmacion = MessageBox.Show(
+                $"¿Seguro que deseas cambiar el estado del lote a '{nuevoEstado}'?",
+                "Confirmar cambio de estado",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (confirmacion == DialogResult.Yes)
+            {
+                try
+                {
+                    DBHelper db = new DBHelper();
+                    string query = "UPDATE LOTESCAFE SET Estado = @estado WHERE LoteID = @id";
+
+                    Dictionary<string, object> parametros = new Dictionary<string, object>
+            {
+                { "@estado", nuevoEstado },
+                { "@id", loteID }
+            };
+
+                    db.EjecutarComandoSeguro(query, parametros);
+
+                    MessageBox.Show($"El lote ahora está '{nuevoEstado}'.", "Estado actualizado", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    this.DialogResult = DialogResult.OK;
+                    this.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al cambiar el estado: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void btnCerrar_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

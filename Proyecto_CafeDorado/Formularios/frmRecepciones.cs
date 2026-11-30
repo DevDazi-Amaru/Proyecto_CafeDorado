@@ -23,7 +23,7 @@ namespace Proyecto_CafeDorado.Formularios
         private void Actualizartabla()
         {
             DBHelper dBHelper = new DBHelper();
-            dgvLotes.DataSource = dBHelper.MostrarDatos("SELECT \r\n                L.LoteID,\r\n                L.CodigoLote,\r\n                P.Codigo AS Productor,\r\n                E.Codigo AS Empleado,\r\n                L.FechaRecepcion,\r\n                L.CantidadSacos,\r\n                L.KilosTotales,\r\n                L.PorcentajeHumedad,\r\n                L.PorcentajeDefectos,\r\n                L.Calidad,\r\n                L.Estado\r\n            FROM Lotes L\r\n            INNER JOIN Productores P ON L.ProductorID = P.ProductorID\r\n            INNER JOIN Empleados E ON L.EmpleadoID = E.EmpleadoID");
+            dgvLotes.DataSource = dBHelper.MostrarDatos("SELECT \r\n        L.LoteID,\r\n        L.Codigo,\r\n        L.Fecha_Recepcion,\r\n        P.Codigo AS Productor,\r\n        C.Tipo_Cafe AS TipoCafe,\r\n        E.Codigo AS Empleado,\r\n        L.CantidadSacos,\r\n        L.KilosBrutos,\r\n        L.TaraSacos,\r\n        L.KilosNetos,\r\n        L.PorcentajeHumedad,\r\n        L.PorcentajeDefectos,\r\n        L.Calidad,\r\n        L.Estado\r\n    FROM LOTESCAFE L\r\n    INNER JOIN PRODUCTORES P ON L.ProductorID = P.ProductorID\r\n    INNER JOIN CAFE C ON L.TipoCafeID = C.TipoCafeID\r\n    INNER JOIN Empleados E ON L.EmpleadoID = E.EmpleadoID\r\n    ORDER BY L.LoteID DESC");
             if (dgvLotes.Columns.Contains("LoteID"))
                 dgvLotes.Columns["LoteID"].Visible = false;
         }
@@ -48,37 +48,35 @@ namespace Proyecto_CafeDorado.Formularios
             cbxCalidad.Items.Insert(0, "Todas las calidades");
             cbxDefectos.Items.Insert(0, "Todos los niveles de defectos");
             txtCantidad.Items.Insert(0, "Todas las cantidades");
-            cbxIdEmpleado.Items.Insert(0, "Todos los empleados");
             cbxEstado.Items.Insert(0, "Todos los estados");
             cbxKilos.SelectedIndex = 0;
             cbxHumedad.SelectedIndex = 0;
             cbxCalidad.SelectedIndex = 0;
             cbxDefectos.SelectedIndex = 0;
             txtCantidad.SelectedIndex = 0;
-            cbxIdEmpleado.SelectedIndex = 0;
             cbxEstado.SelectedIndex = 0;
 
 
             DBHelper db = new DBHelper();
             DataTable dtLotes = new DataTable();
-            dtLotes = db.MostrarDatos("SELECT CodigoLote FROM Lotes ORDER BY CodigoLote");
+            dtLotes = db.MostrarDatos("SELECT Codigo FROM LOTESCAFE ORDER BY Codigo");
             AutoCompleteStringCollection listaLotes = new AutoCompleteStringCollection();
             foreach (DataRow fila in dtLotes.Rows)
             {
                 listaLotes.Add(fila[0].ToString());
             }
             DataTable dtProductores = new DataTable();
-            dtProductores = db.MostrarDatos("SELECT Codigo FROM Productores ORDER BY Codigo");
+            dtProductores = db.MostrarDatos("SELECT Codigo FROM PRODUCTORES ORDER BY Codigo");
             AutoCompleteStringCollection listaProductores = new AutoCompleteStringCollection();
             foreach (DataRow fila in dtProductores.Rows)
             {
                 listaProductores.Add(fila[0].ToString());
             }
             DataTable dtEmpleados = new DataTable();
-            dtEmpleados = db.MostrarDatos("SELECT EmpleadoID, Codigo FROM Empleados ORDER BY Codigo");
-            cbxIdEmpleado.DataSource = dtEmpleados;
+            dtEmpleados = db.MostrarDatos("SELECT EmpleadoID, Codigo FROM EMPLEADOS ORDER BY Codigo");
             cbxIdEmpleado.DisplayMember = "Codigo";
             cbxIdEmpleado.ValueMember = "EmpleadoID";
+            cbxIdEmpleado.DataSource = dtEmpleados;
             cbxIdEmpleado.SelectedIndex = -1;
 
             dtpFechaRecepcion.Checked = false;
@@ -89,27 +87,32 @@ namespace Proyecto_CafeDorado.Formularios
             string filtroquery = @"
             SELECT 
                 L.LoteID,
-                L.CodigoLote,
+                L.Codigo,
+                L.Fecha_Recepcion,
                 P.Codigo AS Productor,
+                C.Tipo_Cafe AS TipoCafe,
                 E.Codigo AS Empleado,
-                L.FechaRecepcion,
                 L.CantidadSacos,
-                L.KilosTotales,
+                L.KilosBrutos,
+                L.TaraSacos,
+                L.KilosNetos,
                 L.PorcentajeHumedad,
                 L.PorcentajeDefectos,
                 L.Calidad,
                 L.Estado
-            FROM Lotes L
-            INNER JOIN Productores P ON L.ProductorID = P.ProductorID
-            INNER JOIN Empleados E ON L.EmpleadoID = E.EmpleadoID
-            WHERE 1=1";
+            FROM LOTESCAFE L
+            INNER JOIN PRODUCTORES P ON L.ProductorID = P.ProductorID
+            INNER JOIN CAFE C ON L.TipoCafeID = C.TipoCafeID
+            INNER JOIN EMPLEADOS E ON L.EmpleadoID = E.EmpleadoID
+            WHERE 1=1
+            ORDER BY L.LoteID DESC";
 
             SqlCommand comando = new SqlCommand();
 
             // 1. Código de Lote
             if (!string.IsNullOrWhiteSpace(txtIdLote.Text))
             {
-                filtroquery += " AND L.CodigoLote LIKE '%' + @codLote + '%'";
+                filtroquery += " AND L.Codigo LIKE '%' + @codLote + '%'";
                 comando.Parameters.AddWithValue("@codLote", txtIdLote.Text.Trim());
             }
 
@@ -135,7 +138,7 @@ namespace Proyecto_CafeDorado.Formularios
             // 4. Fecha de recepción (solo si el checkbox está marcado)
             if (dtpFechaRecepcion.Checked)
             {
-                filtroquery += " AND CAST(L.FechaRecepcion AS DATE) = @fecha";
+                filtroquery += " AND CAST(L.Fecha_Recepcion AS DATE) = @fecha";
                 comando.Parameters.AddWithValue("@fecha", dtpFechaRecepcion.Value.Date);
             }
 
@@ -150,9 +153,9 @@ namespace Proyecto_CafeDorado.Formularios
             // 6. Kilos totales
             switch (cbxKilos.SelectedIndex)
             {
-                case 1: filtroquery += " AND L.KilosTotales < 100"; break;
-                case 2: filtroquery += " AND L.KilosTotales BETWEEN 100 AND 500"; break;
-                case 3: filtroquery += " AND L.KilosTotales > 500"; break;
+                case 1: filtroquery += " AND L.KilosNetos < 100"; break;
+                case 2: filtroquery += " AND L.KilosNetos BETWEEN 100 AND 500"; break;
+                case 3: filtroquery += " AND L.KilosNetos > 500"; break;
             }
 
             // 7. Porcentaje de Humedad
