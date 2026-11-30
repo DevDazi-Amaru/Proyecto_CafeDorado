@@ -222,7 +222,7 @@ namespace Proyecto_CafeDorado.Formularios
             }
             else
             {
-                string query = @"UPDATE Productores 
+                string query = @"UPDATE PRODUCTORES 
                  SET Cedula = @cedula, 
                      Nombre_Completo = @nombre, 
                      Nombre_Finca = @finca, 
@@ -277,13 +277,13 @@ namespace Proyecto_CafeDorado.Formularios
 
             if (confirmacion != DialogResult.Yes) return;
 
-            string query = "UPDATE Productores SET Estado = @estado WHERE ProductorID = @id";
+            string query = "UPDATE PRODUCTORES SET Estado = @estado WHERE ProductorID = @id";
 
             var parametros = new Dictionary<string, object>
-    {
-        { "@estado", nuevoEstado },
-        { "@id", this.productorid }
-    };
+            {
+                { "@estado", nuevoEstado },
+                { "@id", this.productorid }
+            };
 
             DBHelper dbHelper = new DBHelper();
             bool exito = dbHelper.EjecutarComandoSeguro(query, parametros);

@@ -23,7 +23,7 @@ namespace Proyecto_CafeDorado.Formularios
         private void Actualizartabla()
         {
             DBHelper dBHelper = new DBHelper();
-            dgvLotes.DataSource = dBHelper.MostrarDatos("SELECT * FROM LOTESCAFE");
+            dgvLotes.DataSource = dBHelper.MostrarDatos("SELECT \r\n                L.LoteID,\r\n                L.CodigoLote,\r\n                P.Codigo AS Productor,\r\n                E.Codigo AS Empleado,\r\n                L.FechaRecepcion,\r\n                L.CantidadSacos,\r\n                L.KilosTotales,\r\n                L.PorcentajeHumedad,\r\n                L.PorcentajeDefectos,\r\n                L.Calidad,\r\n                L.Estado\r\n            FROM Lotes L\r\n            INNER JOIN Productores P ON L.ProductorID = P.ProductorID\r\n            INNER JOIN Empleados E ON L.EmpleadoID = E.EmpleadoID");
             if (dgvLotes.Columns.Contains("LoteID"))
                 dgvLotes.Columns["LoteID"].Visible = false;
         }
@@ -253,6 +253,45 @@ namespace Proyecto_CafeDorado.Formularios
         private void dgvLotes_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
             dgvLotes.ClearSelection();
+        }
+
+        private void btnAñadir_Click(object sender, EventArgs e)
+        {
+            if (dgvLotes.SelectedRows.Count > 0)
+            {
+                DataGridViewRow fila = dgvLotes.SelectedRows[0];
+                int id = Convert.ToInt32(fila.Cells["LoteID"].Value);
+                string codigo = fila.Cells["Codigo"].Value.ToString();
+                DateTime fecha = Convert.ToDateTime(fila.Cells["Fecha_Recepcion"].Value);
+                string codProductor = fila.Cells["Productor"].Value.ToString();
+                string tipoCafe = fila.Cells["TipoCafe"].Value.ToString();
+                string codEmpleado = fila.Cells["Empleado"].Value.ToString();
+                int sacos = Convert.ToInt32(fila.Cells["CantidadSacos"].Value);
+                decimal kilosBrutos = Convert.ToDecimal(fila.Cells["KilosBrutos"].Value);
+                decimal humedad = Convert.ToDecimal(fila.Cells["PorcentajeHumedad"].Value);
+                decimal defectos = Convert.ToDecimal(fila.Cells["PorcentajeDefectos"].Value);
+                string estado = fila.Cells["Estado"].Value.ToString();
+
+                frmAñadirEditarLotes abrir = new frmAñadirEditarLotes(
+                    id, codigo, fecha, codProductor, tipoCafe, codEmpleado,
+                    sacos, kilosBrutos, humedad, defectos, estado
+                );
+                if (abrir.ShowDialog() == DialogResult.OK)
+                {
+                    btnFiltrar.PerformClick();
+                    dgvLotes.ClearSelection();
+                }
+            }
+            else
+            {
+                frmAñadirEditarLotes abrir = new frmAñadirEditarLotes();
+
+                if (abrir.ShowDialog() == DialogResult.OK)
+                {
+                    Actualizartabla();
+                    dgvLotes.ClearSelection();
+                }
+            }
         }
     }
 }
