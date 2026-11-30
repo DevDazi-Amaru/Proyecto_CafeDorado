@@ -59,17 +59,17 @@ PorcentDefectos DECIMAL(5,2) NOT NULL,
 Calidad AS (
 	Case 
 		WHEN (PorcentHumedad >= 10.00 AND PorcentHumedad <= 12.00) AND PorcentDefectos <= 3.00
-			THEN 'Calidad Oro'
+			THEN 'Oro'
 		WHEN (PorcentHumedad >= 12.10 AND PorcentHumedad <= 13.00) AND (PorcentDefectos >= 3.10 AND PorcentDefectos <= 7.00)
-			THEN 'Calidad Primera'
+			THEN 'Primera'
 		WHEN (PorcentHumedad >= 13.10 AND PorcentHumedad <= 14.00) AND (PorcentDefectos >= 7.10 AND PorcentDefectos <= 12.00)
-			Then 'Calidad Segunda' 
+			Then 'Segunda' 
 		WHEN PorcentHumedad >= 14.10 AND PorcentDefectos >= 12.10
-			THEN 'Calidad Tercera'
+			THEN 'Tercera'
 		Else 'Procesando...'
 	END
 ),
--- Estado NVARCHAR (20) NOT NULL,
+
 
 PRIMARY KEY (LoteID),
 
@@ -102,4 +102,14 @@ MetodoPago NVARCHAR (20) NOT NULL,
 PRIMARY KEY (LiquidacionID),
 
 CONSTRAINT FK_LOTE_LIQUIDACION FOREIGN KEY (LoteID) REFERENCES LOTESCAFE(LoteID)
+);
+
+CREATE TABLE CALIDADES (
+    CalidadID INT IDENTITY(1,1) PRIMARY KEY,
+    NombreCalidad NVARCHAR(50) NOT NULL UNIQUE,
+    HumedadMin DECIMAL(5,2) NULL,
+    HumedadMax DECIMAL(5,2) NULL,
+    DefectosMax DECIMAL(5,2) NULL,
+    MultiplicadorPrecio DECIMAL(4,2) NOT NULL,
+    Descripcion NVARCHAR(200) NULL
 );

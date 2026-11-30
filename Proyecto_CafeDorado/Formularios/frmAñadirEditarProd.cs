@@ -291,7 +291,7 @@ namespace Proyecto_CafeDorado.Formularios
             if (exito)
             {
                 MessageBox.Show($"Productor marcado como {nuevoEstado} correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                this.DialogResult = DialogResult.OK; // Dispara el refresco respetando tu filtro actual
+                this.DialogResult = DialogResult.OK; 
                 this.Close();
             }
         }
