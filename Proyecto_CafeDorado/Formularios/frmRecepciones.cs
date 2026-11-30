@@ -216,5 +216,43 @@ namespace Proyecto_CafeDorado.Formularios
 
             btnFiltrar.PerformClick();
         }
+
+        private void dgvLotes_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dgvLotes.SelectedRows.Count > 0)
+            {
+                btnAñadir.Text = "Editar Lote Recibido";
+            }
+            else
+            {
+                btnAñadir.Text = "Añadir Lote Recibido";
+            }
+        }
+
+        private void dgvLotes_MouseDown(object sender, MouseEventArgs e)
+        {
+            var hit = dgvLotes.HitTest(e.X, e.Y);
+
+
+            if (hit.Type == DataGridViewHitTestType.None)
+            {
+                dgvLotes.ClearSelection();
+            }
+        }
+
+        private void guna2Panel1_Click(object sender, EventArgs e)
+        {
+            dgvLotes.ClearSelection();
+        }
+
+        private void frmRecepciones_Click(object sender, EventArgs e)
+        {
+            dgvLotes.ClearSelection();
+        }
+
+        private void dgvLotes_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            dgvLotes.ClearSelection();
+        }
     }
 }
