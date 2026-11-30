@@ -286,6 +286,7 @@ namespace Proyecto_CafeDorado.Formularios
                       PorcentHumedad = @humedad,
                       PorcentDefectos = @defectos,
                       Calidad = @calidad
+                      //Categoria = @categoria
                       WHERE LoteID = @id";
 
                     parametros.Add("@id", loteID);

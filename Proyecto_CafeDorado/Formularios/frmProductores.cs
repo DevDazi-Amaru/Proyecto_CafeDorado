@@ -66,7 +66,7 @@ namespace Proyecto_CafeDorado.Formularios
 
             if (!string.IsNullOrEmpty(txtFiltroTexto.Text))
             {
-                filtroquery += " AND (Nombre_completo LIKE '%' + @filtrotexto + '%' OR Cedula LIKE '%' + @filtrotexto + '%')";
+                filtroquery += " AND (Nombre_completo LIKE '%' + @filtrotexto + '%' OR Cedula LIKE '%' + @filtrotexto + '%' OR Correo LIKE '%' + @filtrotexto + '%' OR Nombre_Finca LIKE '%' + @filtrotexto + '%' OR Ubicacion LIKE '%' + @filtrotexto + '%')";
                 comando.Parameters.AddWithValue("@filtrotexto", txtFiltroTexto.Text);
             }
 
