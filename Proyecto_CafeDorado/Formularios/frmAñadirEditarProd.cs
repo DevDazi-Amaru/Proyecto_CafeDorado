@@ -229,7 +229,7 @@ namespace Proyecto_CafeDorado.Formularios
                      Ubicacion = @ubicacion, 
                      Altitud = @altitud, 
                      Correo = @correo,
-                     Telefono = @telefono
+                     Telefono = @telefono,
                      Categoria = @categoria
                  WHERE ProductorID = @id";
 

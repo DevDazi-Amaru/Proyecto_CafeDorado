@@ -250,44 +250,37 @@ namespace Proyecto_CafeDorado.Formularios
                 int productorID = Convert.ToInt32(dtProd.Rows[0]["ProductorID"]);
 
                 Dictionary<string, object> parametros = new Dictionary<string, object>
-                {
-                    { "@fecha", dtpFechaRecepcion.Value.Date },
-                    { "@prodID", productorID },
-                    { "@cafeID", Convert.ToInt32(cboTipoCafe.SelectedValue) },
-                    { "@empID", Convert.ToInt32(cboEmpleado.SelectedValue) },
-                    { "@sacos", sacos },
-                    { "@brutos", kilosBrutos },
-                    { "@tara", taraCalculada },
-                    { "@netos", kilosNetosCalculados },
-                    { "@humedad", humedad },
-                    { "@defectos", defectos },
-                    { "@calidad", calidadCalculada }
-                };
+{
+                { "@fecha", dtpFechaRecepcion.Value.Date },
+                { "@prodID", productorID },
+                { "@cafeID", Convert.ToInt32(cboTipoCafe.SelectedValue) },
+                { "@empID", Convert.ToInt32(cboEmpleado.SelectedValue) },
+                { "@sacos", sacos },
+                { "@brutos", kilosBrutos },
+                { "@humedad", humedad },
+                { "@defectos", defectos }
+};
 
                 string query;
                 if (!esEdicion)
                 {
                     query = @"INSERT INTO LOTESCAFE 
-                      (Fecha_Recepcion, ProductorID, TipoCafeID, EmpleadoID, CantidadSacos, KilosBruto, TaraSacos, KilosNetos, PorcentHumedad, PorcentDefectos, Calidad, Estado)
-                      VALUES 
-                      (@fecha, @prodID, @cafeID, @empID, @sacos, @brutos, @tara, @netos, @humedad, @defectos, @calidad, 'Por liquidar')";
+                              (Fecha_Recepcion, ProductorID, TipoCafeID, EmpleadoID, CantidadSacos, KilosBruto, PorcentHumedad, PorcentDefectos, Estado)
+                              VALUES 
+                              (@fecha, @prodID, @cafeID, @empID, @sacos, @brutos, @humedad, @defectos, 'Por liquidar')";
                 }
                 else
                 {
                     query = @"UPDATE LOTESCAFE SET 
-                      Fecha_Recepcion = @fecha,
-                      ProductorID = @prodID,
-                      TipoCafeID = @cafeID,
-                      EmpleadoID = @empID,
-                      CantidadSacos = @sacos,
-                      KilosBruto = @brutos,
-                      TaraSacos = @tara,
-                      KilosNetos = @netos,
-                      PorcentHumedad = @humedad,
-                      PorcentDefectos = @defectos,
-                      Calidad = @calidad
-                      //Categoria = @categoria
-                      WHERE LoteID = @id";
+                              Fecha_Recepcion = @fecha,
+                              ProductorID = @prodID,
+                              TipoCafeID = @cafeID,
+                              EmpleadoID = @empID,
+                              CantidadSacos = @sacos,
+                              KilosBruto = @brutos,
+                              PorcentHumedad = @humedad,
+                              PorcentDefectos = @defectos
+                              WHERE LoteID = @id";
 
                     parametros.Add("@id", loteID);
                 }
